@@ -1,73 +1,70 @@
 🎟️ DevWebCamp - Sistema de Gestión de Conferencias
 
-DevWebCamp es una plataforma integral para la organización de eventos y conferencias tecnológicas. Permite el registro de usuarios, la gestión de ponentes, la creación de cronogramas dinámicos y la venta de boletos mediante integración con pasarelas de pago.
+DevWebCamp es una plataforma web desarrollada en PHP puro utilizando arquitectura MVC (Modelo-Vista-Controlador) para la organización y gestión de conferencias y eventos tecnológicos. Permite el registro de usuarios, la gestión de ponentes, la creación de cronogramas dinámicos, la venta de boletos y un panel de administración completo.
 
 💻 Stack Tecnológico
 
-Backend: Laravel 11 / PHP 8.2+
-
-Base de Datos: MySQL / MariaDB
-
-Frontend: Blade Templates / SASS / JavaScript (Vanilla)
-
-Pagos: Integración con PayPal API
-
-Imágenes: Cloudinary SDK (Gestión de assets en la nube)
-
-Entorno: WSL2 / Docker (Laravel Sail)
+- Backend: PHP 8.2+ con arquitectura MVC personalizada
+- Base de Datos: MySQL / MariaDB
+- Frontend: HTML, SCSS/SASS, JavaScript (Vanilla)
+- Build Tools: Gulp para compilación de assets
+- Librerías: PHPMailer (envío de emails), Intervention Image (manipulación de imágenes), Dotenv (variables de entorno)
+- Dependencias: Composer para PHP, npm para Node.js
 
 ✨ Funcionalidades Principales
 
-Panel de Administración: Gestión completa de Ponentes, Eventos y Categorías.
-
-Registro y Autenticación: Sistema de usuarios con confirmación de cuenta vía Email.
-
-Cronograma Dinámico: Visualización de eventos filtrados por día y hora.
-
-Compra de Boletos: Tres tipos de pases (Presencial, Virtual, Gratis) con validación de pago.
-
-Generación de Gafetes: Los usuarios pueden visualizar su pase con un código único tras la compra.
+- **Panel de Administración**: Gestión completa de ponentes, eventos, categorías, días y horarios.
+- **Registro y Autenticación**: Sistema de usuarios con confirmación de cuenta vía email.
+- **Cronograma Dinámico**: Visualización de eventos filtrados por día, hora y categoría (conferencias/workshops).
+- **Compra de Boletos**: Tres tipos de pases (Presencial, Virtual, Gratis) con integración de pagos.
+- **Generación de Gafetes**: Los usuarios pueden visualizar su pase con un código único tras la compra.
+- **API REST**: Endpoints para eventos, ponentes y regalos.
+- **Gestión de Imágenes**: Optimización y conversión de imágenes (WebP, AVIF).
 
 📦 Instalación y Configuración Local
 
-Sigue estos pasos para correr el proyecto en tu entorno local:
+Sigue estos pasos para ejecutar el proyecto en tu entorno local:
 
-1. Clonar el repositorio
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://github.com/santibautista/devwebcamp.git
+   cd devwebcamp
+   ```
 
-git clone [https://github.com/santibautista/devwebcamp-laravel.git](https://github.com/santibautista/devwebcamp-laravel.git)
-cd devwebcamp-laravel
+2. **Instalar dependencias de PHP**
+   ```bash
+   composer install
+   ```
 
+3. **Instalar dependencias de Node.js**
+   ```bash
+   npm install
+   ```
 
-2. Instalar dependencias
+4. **Configurar la base de datos**
+   - Crea una base de datos MySQL/MariaDB.
+   - Importa el esquema desde `includes/database.php` o ejecuta las migraciones si existen.
+   - Configura las variables de entorno en un archivo `.env` (basado en `.env.example` si existe).
 
-composer install
-npm install
+5. **Compilar assets**
+   ```bash
+   npm run dev
+   ```
+   Esto ejecutará Gulp para compilar SCSS a CSS, minificar JS y optimizar imágenes.
 
+6. **Servidor local**
+   - Configura un servidor web (Apache/Nginx) apuntando a la carpeta `public/`.
+   - O usa PHP built-in server:
+     ```bash
+     php -S localhost:8000 -t public/
+     ```
 
-3. Configurar variables de entorno
+🚀 Uso
 
-Copia el archivo .env.example a .env y configura tus credenciales:
-
-cp .env.example .env
-php artisan key:generate
-
-
-4. Base de Datos y Migraciones
-
-Crea una base de datos local y ejecuta:
-
-php artisan migrate --seed
-
-
-Nota: El seeder cargará datos de prueba para categorías y ponentes.
-
-5. Compilación de Assets y Servidor
-
-npm run dev
-php artisan serve
-
-
+- Accede al sitio web en `http://localhost:8000`
+- Para el panel de admin, ve a `/admin` (requiere autenticación).
+- Registra usuarios y gestiona eventos desde el admin.
 
 👤 Autor
 
-Proyecto desarrollado como parte de mi formación Full Stack por Santi - GitHub
+Proyecto desarrollado como parte de la formación en Desarrollo Web Completo por Santiago Bautista - [GitHub](https://github.com/santibautista)
